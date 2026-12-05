@@ -312,12 +312,15 @@ def test_registered_contract_is_accepted_by_current_hermes_and_supports_cli_and_
     }
 
 
-def test_manifest_is_valid_for_current_hermes_and_registers_no_model_tools():
+def test_manifest_is_valid_for_current_hermes_and_registers_no_model_tools(monkeypatch):
     root = Path(__file__).resolve().parents[1]
     manifest = parse_manifest_file(root / "plugin.yaml", root, "user", "")
     assert manifest is not None
     assert manifest.name == "vk-workspace-platform"
     assert manifest.kind == "platform"
-    assert manifest.requires_hermes == ">=0.22.5"
-    assert requires_hermes_error(manifest) is None
+    assert manifest.requires_hermes == ">=0.23.6"
     assert manifest.provides_tools == []
+    monkeypatch.setattr("hermes_cli.plugins_manifest.running_hermes_version", lambda: "0.23.6")
+    assert requires_hermes_error(manifest) is None
+    monkeypatch.setattr("hermes_cli.plugins_manifest.running_hermes_version", lambda: "0.22.5")
+    assert requires_hermes_error(manifest) == "requires hermes >=0.23.6, running 0.22.5"
