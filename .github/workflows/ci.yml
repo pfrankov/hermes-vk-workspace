@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      HERMES_REVISION: bf0203a794a07aac3ff764972ab9087baa4e4f4e
+      HERMES_REVISION: a6d60eda2aa6d0bf59189a79647ca8e35600a141
       HERMES_SOURCE_PATH: ${{ github.workspace }}/.ci/hermes-agent
       HERMES_HOME: ${{ github.workspace }}/.hermes-test
       HERMES_SKIP_DOTENV: "1"

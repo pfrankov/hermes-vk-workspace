@@ -41,7 +41,7 @@ from hermes_cli.plugins import PluginManager, get_plugin_manager
 from pm.workspace import _workspace_member
 
 ROOT = Path(__file__).resolve().parents[1]
-HERMES_REVISION = "bf0203a794a07aac3ff764972ab9087baa4e4f4e"
+HERMES_REVISION = "a6d60eda2aa6d0bf59189a79647ca8e35600a141"
 PLATFORM = "vk-workspace"
 PLUGIN = "vk-workspace-platform"
 
@@ -180,7 +180,9 @@ def test_user_directory_discovery_registration_and_native_factory(installed_plug
     assert not adapter._running
 
 
-def test_two_profile_installs_have_distinct_native_dependency_members(installed_plugin, tmp_path):
+def test_two_profile_installs_have_no_native_dependency_member_name_collision(
+    installed_plugin, tmp_path
+):
     """Catch the real PM failure from duplicate buildable project names."""
     secondary_path = tmp_path / "secondary-home" / "plugins" / PLUGIN
     shutil.copytree(installed_plugin.path, secondary_path)
@@ -190,9 +192,9 @@ def test_two_profile_installs_have_distinct_native_dependency_members(installed_
         _workspace_member(path, workspace, identity=path)
         for path in (installed_plugin.path, secondary_path)
     ]
-    documents = [tomllib.loads((member / "pyproject.toml").read_text()) for member in members]
-    assert members[0] != members[1]
-    assert documents[0]["project"]["name"] != documents[1]["project"]["name"]
+    # Identical metadata-only declarations may share one workspace member.
+    documents = [tomllib.loads((member / "pyproject.toml").read_text()) for member in set(members)]
+    assert len({document["project"]["name"] for document in documents}) == len(documents)
     declared = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
     for document in documents:
         assert document["project"]["dependencies"] == declared["dependencies"]

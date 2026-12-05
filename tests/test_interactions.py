@@ -338,7 +338,7 @@ async def test_provider_model_drilldown_uses_latest_hermes_provider_shape(adapte
         callback_payload(token_named(initial_models, "Providers"), query_id="back-providers")
     )
     provider_page = keyboard(adapter, edited=True)
-    assert provider_page[0][0]["text"].startswith("7.")
+    assert provider_page[0][0]["text"].endswith("Provider 6")
     assert provider_page[0][0]["style"] == "primary"
     await adapter.pickers.handle(
         callback_payload(provider_page[0][0]["callbackData"], query_id="reopen-provider")
