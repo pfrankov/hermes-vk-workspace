@@ -8,14 +8,14 @@
 
 ## Требования
 
-- **Hermes Agent v0.22.5** — последний стабильный релиз на 25 октября 2026 года. Проверки используют точный [коммит `bf0203a`](https://github.com/NousResearch/hermes-agent/tree/bf0203a794a07aac3ff764972ab9087baa4e4f4e). Невыпущенные изменения ветки `main` и старые версии Hermes не поддерживаются.
+- **Hermes Agent v0.23.6** — стабильная версия, на которой проверяется этот плагин. Проверки используют точный [коммит `a6d60ed`](https://github.com/NousResearch/hermes-agent/tree/a6d60eda2aa6d0bf59189a79647ca8e35600a141). Невыпущенные изменения ветки `main` и старые версии Hermes не поддерживаются.
 - **Python 3.14**; CI проверяет Python 3.14.10. Используйте окружение актуальной установки Hermes.
 - URL Bot API и токен бота вашего сервера VK Teams. Адрес API может отличаться от адреса веб-клиента; уточните его у администратора.
 - Настроенный в Hermes агент и провайдер модели. Для распознавания речи нужен настроенный STT в Hermes. Для отправки TTS в MP3/WAV/WebM/FLAC как нативного голосового сообщения нужен `ffmpeg`.
 
-Плагин использует `aiohttp`, его URL-парсер `yarl` и уже используемый Hermes пакет `Markdown`. `yarl` закреплён явно, чтобы проверка доверенных адресов и HTTP-клиент одинаково понимали международные домены и IPv6. Синхронный VK SDK, отдельный сервер, база данных и дополнительный агент не требуются. Манифест допускает Hermes `>=0.22.5`; совместимость с последующими релизами подтверждается обновлением закреплённого host в CI.
+Плагин использует `aiohttp`, его URL-парсер `yarl` и уже используемый Hermes пакет `Markdown`. `yarl` закреплён явно, чтобы проверка доверенных адресов и HTTP-клиент одинаково понимали международные домены и IPv6. Синхронный VK SDK, отдельный сервер, база данных и дополнительный агент не требуются. Манифест допускает Hermes `>=0.23.6`; совместимость с последующими релизами подтверждается обновлением закреплённого host в CI.
 
-Перед обновлением плагина с 0.2.0 обновите Hermes до v0.22.5 штатным способом. Это требуется для исправлений обработки изображений в host; установка плагина не обновляет Hermes. Подробнее — раздел Security в [CHANGELOG.md](CHANGELOG.md).
+Перед обновлением плагина обновите Hermes до v0.23.6 штатным способом: эта версия использует тот же Markdown, что и плагин. Установка плагина не обновляет Hermes.
 
 ## Быстрый старт
 
@@ -223,7 +223,7 @@ Hermes загружает код из каталога плагина; `pyprojec
 git clone https://github.com/pfrankov/hermes-vk-workspace.git
 cd hermes-vk-workspace
 git clone https://github.com/NousResearch/hermes-agent.git .ci/hermes-agent
-git -C .ci/hermes-agent checkout bf0203a794a07aac3ff764972ab9087baa4e4f4e
+git -C .ci/hermes-agent checkout a6d60eda2aa6d0bf59189a79647ca8e35600a141
 export HERMES_SOURCE_PATH="$PWD/.ci/hermes-agent"
 uv python install 3.14.10
 bash scripts/build-test-env.sh
@@ -261,7 +261,7 @@ python3 scripts/validate_plugin_catalog.py plugin-catalog/vk-workspace-platform.
 
 ## Источники
 
-- [Контракт платформ Hermes v0.22.5](https://github.com/NousResearch/hermes-agent/blob/bf0203a794a07aac3ff764972ab9087baa4e4f4e/gateway/platforms/ADDING_A_PLATFORM.md) и исходники `gateway/platforms/base.py`, `gateway/platform_registry.py`, plugin manager.
+- [Контракт платформ Hermes v0.23.6](https://github.com/NousResearch/hermes-agent/blob/a6d60eda2aa6d0bf59189a79647ca8e35600a141/gateway/platforms/ADDING_A_PLATFORM.md) и исходники `gateway/platforms/base.py`, `gateway/platform_registry.py`, plugin manager.
 - [openclaw-vk-workspace](https://github.com/pfrankov/openclaw-vk-workspace/tree/c3089818662e17be0bbcf868e993725214812e1a) — исходная интеграция и проверенные особенности VK Teams.
 - [Официальный Python SDK VK Teams](https://github.com/mail-ru-im/bot-python/tree/1da33b20ec89c90226bae90f12d5038e6a35803c).
 - [Официальный Go SDK VK Teams](https://github.com/mail-ru-im/bot-golang/tree/343461642fb99b1317f815e1751f6b95b4d4e437).
