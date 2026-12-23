@@ -38,10 +38,11 @@ from hermes_cli.gateway_setup_wizard import _platform_status
 from hermes_cli.plugin_validate import validate_plugin_dir
 from hermes_cli.plugin_validate_private_imports import private_import_findings
 from hermes_cli.plugins import PluginManager, get_plugin_manager
+from hermes_cli.version_info import get_version_info
 from pm.workspace import _workspace_member
 
 ROOT = Path(__file__).resolve().parents[1]
-HERMES_REVISION = "a6d60eda2aa6d0bf59189a79647ca8e35600a141"
+HERMES_REVISION = "a6a705983d77be85fa50121eb5f7768f4f6c321d"
 PLATFORM = "vk-workspace"
 PLUGIN = "vk-workspace-platform"
 
@@ -136,6 +137,7 @@ def test_imports_use_the_exact_supported_hermes_checkout():
         timeout=10,
     ).stdout.strip()
     assert revision == HERMES_REVISION
+    assert get_version_info().base_version == "1.0.8"
     for module in (gateway.config, hermes_cli.plugins):
         assert Path(module.__file__).resolve().is_relative_to(source)
 

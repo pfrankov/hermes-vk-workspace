@@ -318,9 +318,9 @@ def test_manifest_is_valid_for_current_hermes_and_registers_no_model_tools(monke
     assert manifest is not None
     assert manifest.name == "vk-workspace-platform"
     assert manifest.kind == "platform"
-    assert manifest.requires_hermes == ">=0.23.6"
+    assert manifest.requires_hermes == ">=1.0.8"
     assert manifest.provides_tools == []
-    monkeypatch.setattr("hermes_cli.plugins_manifest.running_hermes_version", lambda: "0.23.6")
+    monkeypatch.setattr("hermes_cli.plugins_manifest.running_hermes_version", lambda: "1.0.8")
     assert requires_hermes_error(manifest) is None
-    monkeypatch.setattr("hermes_cli.plugins_manifest.running_hermes_version", lambda: "0.22.5")
-    assert requires_hermes_error(manifest) == "requires hermes >=0.23.6, running 0.22.5"
+    monkeypatch.setattr("hermes_cli.plugins_manifest.running_hermes_version", lambda: "1.0.7")
+    assert requires_hermes_error(manifest) == "requires hermes >=1.0.8, running 1.0.7"
